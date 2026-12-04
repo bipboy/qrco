@@ -9,22 +9,22 @@ Examples produced with `qrco_render`, with the custom finder marker first.
 
 <table>
   <tr>
-    <td align="center"><strong>Custom finder marker</strong><br><img src="../../assets/custom-finder-marker.png" alt="QR code with a custom finder marker" width="180"></td>
-    <td align="center"><strong>Heart-shaped modules</strong><br><img src="../../assets/qrcode(7).png" alt="QR code with heart-shaped modules and colored finders" width="180"></td>
-    <td align="center"><strong>Green on black</strong><br><img src="../../assets/qrcode(6).png" alt="QR code with green modules on a black background" width="180"></td>
+    <td align="center"><strong>Custom finder marker</strong><br><img src="https://raw.githubusercontent.com/bipboy/qrco/master/assets/custom-finder-marker.png" alt="QR code with a custom finder marker" width="180"></td>
+    <td align="center"><strong>Heart-shaped modules</strong><br><img src="https://raw.githubusercontent.com/bipboy/qrco/master/assets/qrcode(7).png" alt="QR code with heart-shaped modules and colored finders" width="180"></td>
+    <td align="center"><strong>Green on black</strong><br><img src="https://raw.githubusercontent.com/bipboy/qrco/master/assets/qrcode(6).png" alt="QR code with green modules on a black background" width="180"></td>
   </tr>
   <tr>
-    <td align="center"><strong>Star modules</strong><br><img src="../../assets/qrcode(5).png" alt="QR code with star-shaped modules" width="180"></td>
-    <td align="center"><strong>Hexagonal modules</strong><br><img src="../../assets/qrcode(4).png" alt="QR code with hexagonal modules and green finders" width="180"></td>
-    <td align="center"><strong>Rounded modules</strong><br><img src="../../assets/qrcode(3).png" alt="QR code with rounded modules and finders" width="180"></td>
+    <td align="center"><strong>Star modules</strong><br><img src="https://raw.githubusercontent.com/bipboy/qrco/master/assets/qrcode(5).png" alt="QR code with star-shaped modules" width="180"></td>
+    <td align="center"><strong>Hexagonal modules</strong><br><img src="https://raw.githubusercontent.com/bipboy/qrco/master/assets/qrcode(4).png" alt="QR code with hexagonal modules and green finders" width="180"></td>
+    <td align="center"><strong>Rounded modules</strong><br><img src="https://raw.githubusercontent.com/bipboy/qrco/master/assets/qrcode(3).png" alt="QR code with rounded modules and finders" width="180"></td>
   </tr>
   <tr>
-    <td align="center"><strong>Teardrop modules</strong><br><img src="../../assets/qrcode(2).png" alt="QR code with teardrop-shaped modules" width="180"></td>
-    <td align="center"><strong>Octagonal modules</strong><br><img src="../../assets/qrcode(1).png" alt="QR code with octagonal modules and finders" width="180"></td>
-    <td align="center"><strong>PNG output</strong><br><img src="../../assets/qrcode.png" alt="QR code rendered as PNG" width="180"></td>
+    <td align="center"><strong>Teardrop modules</strong><br><img src="https://raw.githubusercontent.com/bipboy/qrco/master/assets/qrcode(2).png" alt="QR code with teardrop-shaped modules" width="180"></td>
+    <td align="center"><strong>Octagonal modules</strong><br><img src="https://raw.githubusercontent.com/bipboy/qrco/master/assets/qrcode(1).png" alt="QR code with octagonal modules and finders" width="180"></td>
+    <td align="center"><strong>PNG output</strong><br><img src="https://raw.githubusercontent.com/bipboy/qrco/master/assets/qrcode.png" alt="QR code rendered as PNG" width="180"></td>
   </tr>
   <tr>
-    <td align="center"><strong>JPEG output</strong><br><img src="../../assets/qrcode.jpg" alt="QR code rendered as JPEG" width="180"></td>
+    <td align="center"><strong>JPEG output</strong><br><img src="https://raw.githubusercontent.com/bipboy/qrco/master/assets/qrcode.jpg" alt="QR code rendered as JPEG" width="180"></td>
     <td></td>
     <td></td>
   </tr>
