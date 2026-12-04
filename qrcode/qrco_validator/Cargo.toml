@@ -1,0 +1,34 @@
+[package]
+name = "qrco_validator"
+description = "Validate QR code readability from luma or RGBA pixels and return scanability diagnostics"
+authors.workspace = true
+edition.workspace = true
+repository.workspace = true
+include.workspace = true
+license.workspace = true
+readme = "README.md"
+rust-version.workspace = true
+version.workspace = true
+keywords = ["qr-code", "qr", "validator", "image-processing", "wasm"]
+categories = ["computer-vision", "encoding", "wasm"]
+
+[lib]
+doctest = false
+crate-type = ["rlib"]
+
+[dependencies]
+qrco_reader = { workspace = true, features = ["detect"] }
+qrco_core = { workspace = true, features = ["serde"] }
+serde = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = { workspace = true }
+serde-wasm-bindgen = { workspace = true }
+
+[dev-dependencies]
+qrco_render = { workspace = true }
+vello = { workspace = true }
+pollster = { workspace = true }
+
+[lints]
+workspace = true

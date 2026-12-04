@@ -1,0 +1,36 @@
+[package]
+name = "qrco_reader"
+description = "QR code decoder for module matrices with optional image detection"
+authors.workspace = true
+edition.workspace = true
+repository.workspace = true
+include.workspace = true
+license.workspace = true
+readme = "README.md"
+rust-version.workspace = true
+version.workspace = true
+keywords = ["qr-code", "qr", "decoder", "reed-solomon", "image-processing"]
+categories = ["computer-vision", "encoding"]
+
+[lib]
+doctest = false
+crate-type = ["rlib"]
+
+[features]
+default = []
+detect = []
+serde = ["dep:serde", "qrco_core/serde"]
+
+[dependencies]
+qrco_core = { workspace = true }
+serde = { workspace = true, optional = true }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+qrco_render = { workspace = true }
+vello = { workspace = true }
+pollster = { workspace = true }
+image = { workspace = true }
+imageproc = { workspace = true }

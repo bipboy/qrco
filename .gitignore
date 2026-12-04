@@ -1,0 +1,8 @@
+target
+out
+.env
+
+/qrcode/outputs/**.*
+/qrcode/qrco_test/debug_outputs/**.png
+# Synthetic "photo" test corpus - generated on demand, never committed.
+/qrcode/qrco_reader/tests/corpus/

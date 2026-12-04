@@ -1,0 +1,36 @@
+[package]
+name = "qrco_core"
+description = "QR Code Model 2 encoder with text, binary, and segment APIs"
+authors.workspace = true
+edition.workspace = true
+repository.workspace = true
+include.workspace = true
+license.workspace = true
+readme = "README.md"
+rust-version.workspace = true
+version.workspace = true
+keywords = ["qr-code", "qr", "encoder", "reed-solomon", "encoding"]
+categories = ["encoding", "algorithms"]
+
+[lib]
+doctest = false
+
+[features]
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { workspace = true, features = ["derive"], optional = true }
+
+[lints]
+workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = { workspace = true }
+
+[dev-dependencies]
+serde = { workspace = true, features = ["derive"] }
+criterion.workspace = true
+
+[[bench]]
+name = "qr_code_benchmark"
+harness = false

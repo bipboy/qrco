@@ -1,0 +1,24 @@
+/**
+ * Color picker popover positioning.
+ *
+ * `position: fixed` with a high z-index needs to win against any other
+ * stacking context on the page. StyleX emits everything as atomic classes
+ * registered through `runtimeInjection` in dev mode; the inject order is
+ * not guaranteed, so a popover styled purely via StyleX can end up below
+ * arbitrary content elsewhere on the page.
+ *
+ * The actual visual styles (border, padding, background, shadow) live in
+ * `index.stylex.ts` / `gradient-picker.stylex.ts`. This file owns just the
+ * stacking-context primitives.
+ */
+
+[data-cp-backdrop] {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+}
+
+[data-cp-popover] {
+  position: fixed;
+  z-index: 1000000;
+}

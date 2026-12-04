@@ -1,0 +1,12 @@
+.random-btn-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 1;
+}
+
+.random-btn-sparkle-canvas {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+}

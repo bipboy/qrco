@@ -1,0 +1,32 @@
+.marker-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.marker-controls__row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.marker-controls__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.marker-controls__value {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  color: #52525b;
+}
+
+.marker-controls__flips {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.marker-controls__flips > * {
+  flex: 1;
+}

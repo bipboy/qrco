@@ -1,0 +1,53 @@
+[package]
+name = "qrco_render"
+description = "Styled QR code rendering to SVG and raster images"
+authors.workspace = true
+edition.workspace = true
+repository.workspace = true
+include.workspace = true
+license.workspace = true
+readme = "README.md"
+rust-version.workspace = true
+version.workspace = true
+keywords = ["qr-code", "qr", "renderer", "svg", "graphics"]
+categories = ["graphics", "rendering", "wasm"]
+
+[lib]
+doctest = false
+crate-type = ["rlib"]
+
+[features]
+default = []
+web = ["qrco_core/serde"]
+
+[dependencies]
+qrco_core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+palette.workspace = true
+anyhow.workspace = true
+futures-intrusive.workspace = true
+peniko.workspace = true
+pollster.workspace = true
+vello.workspace = true
+png.workspace = true
+image.workspace = true
+svg.workspace = true
+usvg.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+serde-wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = [
+  "Blob",
+  "BlobPropertyBag",
+  "Document",
+  "Element",
+  "HtmlAnchorElement",
+  "Url",
+  "Window",
+] }
+
+[lints]
+workspace = true

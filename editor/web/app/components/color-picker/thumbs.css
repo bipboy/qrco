@@ -1,0 +1,65 @@
+/**
+ * Native range-slider thumb styles for the color picker.
+ *
+ * StyleX cannot emit vendor-specific pseudo-elements like
+ * `::-webkit-slider-thumb` and `::-moz-range-thumb`, so the custom thumbs
+ * for the hue and alpha sliders live in plain CSS. The track itself, the
+ * surrounding container and the gradient background are all handled by
+ * the StyleX file (`./index.stylex.ts`).
+ *
+ * The `--thumb-color` custom property is set inline on each `<input>`
+ * (see `body.gts`) so the thumb follows the active color.
+ */
+
+[data-cp-thumb] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* Hide default Firefox track (we paint our own gradient on the input bg). */
+[data-cp-thumb]::-moz-range-track {
+  background: transparent;
+  border: none;
+  height: 16px;
+}
+
+[data-cp-thumb]::-webkit-slider-runnable-track {
+  background: transparent;
+  border: none;
+  height: 16px;
+}
+
+/* The thumb itself */
+[data-cp-thumb]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background-color: var(--thumb-color, #fff);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  margin-top: -2px; /* center vertically over 16px track */
+  cursor: grab;
+  transition: transform 0.1s ease;
+}
+
+[data-cp-thumb]:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+  cursor: grabbing;
+}
+
+[data-cp-thumb]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background-color: var(--thumb-color, #fff);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+}
+
+[data-cp-thumb]:active::-moz-range-thumb {
+  cursor: grabbing;
+}

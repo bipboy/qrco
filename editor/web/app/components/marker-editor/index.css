@@ -1,0 +1,217 @@
+/* Status row inside the center card (status label + scan-check button). */
+.marker-layout__row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+}
+
+/**
+ * Marker editor layout - authored in plain CSS (same reason as the QR editor):
+ * StyleX's `grid-template` shorthand mishandles responsive specificity in dev,
+ * so the column collapse is unreliable. Plain CSS cascades predictably. The
+ * right-hand card keeps its StyleX styling (it needs theme tokens) and is
+ * applied alongside `.mre-right-inner`.
+ *
+ * No docker; the header track is `auto` so it can grow to a second row (the
+ * drawer triggers) on narrow viewports.
+ */
+
+.mre-grid {
+  display: grid;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  column-gap: 1rem;
+  color: #000;
+  grid-template:
+    'header header header' auto
+    'left center right' 1fr
+    / minmax(160px, 360px) 1fr minmax(160px, 380px);
+}
+
+/* ── Header (wraps so the trigger row can drop below the primary actions) ──── */
+
+.mre-header {
+  grid-area: header;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 16px;
+}
+
+.mre-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Label inside the back button - hidden on mobile so the button is icon-only. */
+.mre-back-label {
+  display: inline;
+}
+
+/* Mobile-only bottom action bar (shown at ≤890px as a grid row). */
+.mre-dock {
+  grid-area: dock;
+  display: none;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+/* Second row: drawer triggers, surfaced as panels drop into drawers. */
+.mre-drawer-triggers {
+  display: none;
+  width: 100%;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.mre-trigger-left,
+.mre-trigger-right {
+  display: none;
+}
+
+/* ── Grid areas ───────────────────────────────────────────────────────────── */
+
+.mre-left,
+.mre-center,
+.mre-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mre-left {
+  grid-area: left;
+}
+
+.mre-center {
+  grid-area: center;
+  position: relative;
+}
+
+.mre-right {
+  grid-area: right;
+}
+
+/* ── Inner scroll wrapper (shadow-safe vertical scroll) ────────────────────── */
+
+.mre-scroll {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding-block: 1rem;
+  padding-inline: 12px;
+  margin-inline: -12px;
+}
+
+.mre-center-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.mre-right-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* ── Responsive: collapse columns and hide the dropped panels together ─────── */
+
+@media (max-width: 1440px) {
+  .mre-header,
+  .mre-left,
+  .mre-right {
+    margin-inline: 1rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .mre-grid {
+    grid-template:
+      'header header' auto
+      'center right' 1fr
+      / 1fr minmax(160px, 380px);
+  }
+
+  .mre-left {
+    display: none;
+  }
+
+  .mre-drawer-triggers {
+    display: flex;
+  }
+
+  .mre-trigger-left {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 890px) {
+  .mre-grid {
+    grid-template:
+      'header' auto
+      'center' 1fr
+      'dock' auto
+      / 1fr;
+  }
+
+  .mre-right {
+    display: none;
+  }
+
+  .mre-trigger-right {
+    display: inline-flex;
+  }
+
+  .mre-scroll {
+    padding-inline: 1rem;
+    margin-inline: 0;
+  }
+
+  /* Actions move into the bottom dock; the header keeps only the (icon-only)
+     back button and the drawer triggers, on a single row. */
+  .mre-header__actions {
+    display: none;
+  }
+
+  .mre-drawer-triggers {
+    width: auto;
+  }
+
+  .mre-back-label {
+    display: none;
+  }
+
+  .mre-dock {
+    display: block;
+  }
+
+  /* Keep the square preview from dominating tall phones. */
+  .marker-grid {
+    max-width: min(100%, 60vh);
+    margin-inline: auto;
+  }
+
+  /* Let the status label + check button stack instead of cramping on one row. */
+  .marker-layout__row {
+    flex-wrap: wrap;
+  }
+}

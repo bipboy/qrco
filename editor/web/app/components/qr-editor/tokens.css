@@ -1,0 +1,30 @@
+/* ── QR Editor Design Tokens ── */
+
+:root {
+  /* Spacing */
+  --qr-space-2xs: 0.125rem; /* 2px */
+  --qr-space-xs: 0.25rem; /* 4px */
+  --qr-space-sm: 0.5rem; /* 8px */
+  --qr-space-md: 1rem; /* 16px */
+  --qr-space-lg: 1.5rem; /* 24px */
+  --qr-space-xl: 2rem; /* 32px */
+
+  /* Radius */
+  --qr-radius: 0.35rem;
+  --qr-radius-lg: 0.5rem;
+
+  /* Borders */
+  --qr-border-color: var(--qds-color-palette-neutral-500);
+  --qr-border: 1px solid var(--qr-border-color);
+
+  /* Panel box (shared pattern for bordered sections) */
+  --qr-panel-padding: var(--qr-space-sm) var(--qr-space-sm) var(--qr-space-md);
+}
+
+/* ── Shared utility: bordered panel box ── */
+.qr-panel-box {
+  box-sizing: border-box;
+  border-radius: var(--qr-radius);
+  border: var(--qr-border);
+  padding: var(--qr-panel-padding);
+}

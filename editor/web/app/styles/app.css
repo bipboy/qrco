@@ -1,0 +1,19 @@
+/*
+ * Application stylesheet entry point.
+ *
+ * Imported only once through `import "showcase/styles/app.css"` in app/app.ts.
+ * Vite processes this file, inlines the @import below into the actual
+ * `@layer reset { ... }` block, emits a hashed assets/main-*.css file, and
+ * adds it to index.html.
+ *
+ * There is intentionally no classic <link> to /@embroider/virtual/app.css in
+ * index.html. In the build, that file remained a literal copy of this source
+ * (52 bytes with an unresolved @import), reset.css was not emitted alongside
+ * it, and the browser requested /@embroider/virtual/reset.css, received a 404,
+ * and reported a MIME mismatch. The same CSS was also included twice, with the
+ * second copy being nonfunctional.
+ *
+ * Result: styles are loaded once through the module graph.
+ */
+@layer reset;
+@import 'reset.css' layer(reset);

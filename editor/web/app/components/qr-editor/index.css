@@ -1,0 +1,168 @@
+@import './tokens.css';
+
+/**
+ * QR editor layout - authored in plain CSS on purpose.
+ *
+ * StyleX's `grid-template` shorthand is unreliable here: in dev (runtime
+ * injection) it bumps the base rule's specificity with `:not(#\#)` (ID level),
+ * which the responsive `@media` overrides (class-doubling only) can't beat, so
+ * the grid stays stuck at its 3-column default and the columns never collapse.
+ * Plain CSS has ordinary, predictable specificity, so the breakpoints just work.
+ */
+
+.qre-grid {
+  display: grid;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  column-gap: 1rem;
+  color: #000;
+  grid-template:
+    'header header header' 72px
+    'left center right' 1fr
+    / minmax(160px, 360px) 1fr minmax(160px, 380px);
+}
+
+/* ── Grid areas ───────────────────────────────────────────────────────────── */
+
+.qre-header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.qre-header__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qre-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Reset + Generate live in the header on desktop; on narrower layouts they
+ * move into the docker, so hide them here (see the 1280px breakpoint). */
+.qre-header__desktop-only {
+  display: inline-flex;
+  align-items: center;
+}
+
+.qre-left,
+.qre-center,
+.qre-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.qre-left {
+  grid-area: left;
+}
+
+.qre-center {
+  grid-area: center;
+  position: relative;
+}
+
+.qre-right {
+  grid-area: right;
+}
+
+.qre-docker {
+  grid-area: docker;
+  height: 100%;
+  /* The docker is a mobile/compact affordance: on full desktop the reset and
+   * generate actions live in the header instead. Shown again ≤1280px, where
+   * the side panels collapse into drawers reachable only via the docker. */
+  display: none;
+}
+
+/* ── Inner scroll wrapper (shadow-safe vertical scroll) ────────────────────── */
+
+.qre-scroll {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  /* Shadow room without narrowing the card: pad in, pull back into the gap. */
+  padding-block: 1rem;
+  padding-inline: 12px;
+  margin-inline: -12px;
+}
+
+.qre-center-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.qre-right-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* ── Responsive: collapse columns and hide the dropped panels together ─────── */
+
+@media (max-width: 1440px) {
+  .qre-header,
+  .qre-left,
+  .qre-right {
+    margin-inline: 1rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .qre-grid {
+    grid-template:
+      'header header' 72px
+      'center right' 1fr
+      'docker right' minmax(80px, 200px)
+      / 1fr minmax(160px, 380px);
+  }
+
+  .qre-left {
+    display: none;
+  }
+
+  /* Compact layout: docker takes over reset/generate, so move them out of
+   * the header and reveal the docker. */
+  .qre-docker {
+    display: block;
+  }
+
+  .qre-header__desktop-only {
+    display: none;
+  }
+}
+
+@media (max-width: 890px) {
+  .qre-grid {
+    grid-template:
+      'header' 72px
+      'center' 1fr
+      'docker' minmax(80px, 100px)
+      / 1fr;
+  }
+
+  .qre-right {
+    display: none;
+  }
+
+  .qre-scroll {
+    padding-inline: 1rem;
+    margin-inline: 0;
+  }
+}

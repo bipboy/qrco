@@ -1,0 +1,32 @@
+[package]
+name = "qrco_test"
+description = "QRCO test in Rust"
+authors.workspace = true
+edition.workspace = true
+repository.workspace = true
+license.workspace = true
+include.workspace = true
+rust-version.workspace = true
+version.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+qrco.workspace = true
+qrco_render.workspace = true
+qrco_core.workspace = true
+tokio.workspace = true
+anyhow.workspace = true
+peniko.workspace = true
+vello.workspace = true
+image.workspace = true
+pollster.workspace = true
+png.workspace = true
+futures-intrusive.workspace = true
+dotenvy.workspace = true
+nv-flip = "0.1.2"
+
+[lints]
+workspace = true

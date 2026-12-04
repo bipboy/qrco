@@ -1,0 +1,92 @@
+[workspace]
+members = [
+  "qrcode/qrco",
+  "qrcode/qrco_core",
+  "qrcode/qrco_render",
+  "qrcode/qrco_reader",
+  "qrcode/qrco_validator",
+  "qrcode/qrco_test",
+  "editor/wasm-qrcode",
+]
+exclude = ["editor"]
+default-members = ["qrcode/qrco", "qrcode/qrco_core", "qrcode/qrco_render"]
+resolver = "3"
+
+[workspace.package]
+authors = ["bipboy"]
+edition = "2024"
+include = [
+  "**/*.rs",
+  "Cargo.toml",
+  "README.md",
+  "LICENSE-MIT",
+  "LICENSE-APACHE",
+]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/bipboy/qrco.git"
+rust-version = "1.100"
+version = "0.1.0"
+
+[workspace.dependencies]
+qrco = { path = "qrcode/qrco", version = "=0.1.0", default-features = false }
+qrco_core = { path = "qrcode/qrco_core", version = "=0.1.0", default-features = false }
+qrco_render = { path = "qrcode/qrco_render", version = "=0.1.0", default-features = false }
+qrco_reader = { path = "qrcode/qrco_reader", version = "=0.1.0", default-features = false }
+qrco_validator = { path = "qrcode/qrco_validator", version = "=0.1.0", default-features = false }
+
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+
+vello = { version = "0.12.0" }
+peniko = { version = "0.6.1", features = ["serde"] }
+
+png = "0.18.1"
+image = "0.25.10"
+imageproc = "0.27.0"
+
+futures-intrusive = "0.5.0"
+
+serde = { version = "1.0.229", features = ["derive", "default"] }
+serde_json = { version = "1.0.154" }
+serde-wasm-bindgen = "0.6.5"
+
+dotenvy = "0.15.7"
+anyhow = "1.0.105"
+pollster = "1.0.3"
+criterion = "0.8.2"
+palette = { version = "0.7.7", default-features = false, features = ["std"] }
+
+svg = "0.18"
+usvg = { version = "0.50.0", default-features = false }
+
+wasm-bindgen = { version = "0.2.130", features = [
+  "serde-serialize",
+  "enable-interning",
+] }
+wasm-bindgen-futures = "0.4.80"
+web-sys = "0.3.107"
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "deny", check-cfg = ['cfg(TODO)'] }
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+
+[profile.dev]
+opt-level = 1
+panic = "abort"
+
+[profile.dev.build-override]
+debug = true
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+panic = "abort"
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.bench]
+debug = true

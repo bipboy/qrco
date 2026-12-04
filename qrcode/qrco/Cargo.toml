@@ -1,0 +1,32 @@
+[package]
+name = "qrco"
+description = "QR code generation and styled rendering in Rust"
+authors.workspace = true
+edition.workspace = true
+repository.workspace = true
+include.workspace = true
+license.workspace = true
+readme = "README.md"
+rust-version.workspace = true
+version.workspace = true
+keywords = ["qr-code", "qr", "generator", "renderer", "wasm"]
+categories = ["encoding", "graphics", "wasm"]
+
+[lib]
+doctest = false
+
+[features]
+default = ["render"]
+render = ["dep:qrco_render"]
+web = ["render", "qrco_core/serde"]
+
+[dependencies]
+qrco_core.workspace = true
+qrco_render = { workspace = true, optional = true }
+
+[lints]
+workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = { workspace = true }
+qrco_validator = { workspace = true }

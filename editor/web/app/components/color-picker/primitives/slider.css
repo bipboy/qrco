@@ -1,0 +1,91 @@
+/**
+ * Track + thumb for the picker's plain range slider primitive
+ * (`primitives/slider.gts`), used for gradient angle and radial ratio.
+ *
+ * StyleX can't emit vendor pseudo-elements (`::-webkit-slider-thumb`,
+ * `::-moz-range-thumb`, track pseudos), so the thumb and the filled track
+ * live here as plain CSS keyed off the `data-cp-range` attribute.
+ *
+ * The filled portion is driven by the `--cp-range-fill` custom property
+ * (a percentage) set inline by the component, so the accent fill follows the
+ * current value without JS painting on every frame.
+ */
+
+[data-cp-range] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: linear-gradient(
+    to right,
+    var(--cp-accent, #276ef1) 0%,
+    var(--cp-accent, #276ef1) var(--cp-range-fill, 0%),
+    var(--cp-surface-sunken, #e8e8e8) var(--cp-range-fill, 0%),
+    var(--cp-surface-sunken, #e8e8e8) 100%
+  );
+}
+
+/* ── Track ── */
+[data-cp-range]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+[data-cp-range]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+/* Firefox paints the fill via its own progress element; mirror the accent. */
+[data-cp-range]::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cp-accent, #276ef1);
+}
+
+/* ── Thumb ── */
+[data-cp-range]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px; /* center over 6px track */
+  background-color: #fff;
+  border: 1px solid var(--cp-border, #e5e5e5);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+  transition: transform 0.1s ease;
+}
+
+[data-cp-range]:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+  cursor: grabbing;
+}
+
+[data-cp-range]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background-color: #fff;
+  border: 1px solid var(--cp-border, #e5e5e5);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+}
+
+[data-cp-range]:active::-moz-range-thumb {
+  cursor: grabbing;
+}
+
+[data-cp-range]:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.25),
+    0 0 0 2px var(--cp-accent, #276ef1);
+}
+
+[data-cp-range]:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.25),
+    0 0 0 2px var(--cp-accent, #276ef1);
+}
