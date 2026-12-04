@@ -29,11 +29,11 @@ jobs:
       - run: cargo test --workspace --locked
 
   msrv:
-    name: Tests (Rust 1.100.1)
+    name: Tests (Rust 1.100)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@1.100.1
+      - uses: dtolnay/rust-toolchain@1.100
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --workspace --locked
 
